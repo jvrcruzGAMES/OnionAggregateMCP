@@ -12,8 +12,10 @@ WORKDIR /app
 COPY requirements.txt pyproject.toml ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Playwright Chromium and its OS dependencies
-RUN playwright install --with-deps chromium
+# Install Playwright driver runtime prereq (libatomic1) and Chromium with OS dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && playwright install --with-deps chromium
 
 # Copy application source
 COPY onion_aggregate_mcp ./onion_aggregate_mcp
