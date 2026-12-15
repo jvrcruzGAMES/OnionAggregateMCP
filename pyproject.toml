@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onion-aggregate-mcp"
+version = "0.1.0"
+description = "HTTP MCP server for searching the Tor network via Ghost .onion search engines and full Playwright browser automation over Tor."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0.0",
+    "playwright>=1.50.0",
+    "requests[socks]>=2.31.0",
+    "PySocks>=1.7.1",
+    "beautifulsoup4>=4.12.0",
+    "uvicorn>=0.30.0",
+    "starlette>=0.38.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+onion-aggregate-mcp = "onion_aggregate_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["onion_aggregate_mcp*"]
+
+[tool.setuptools.package-data]
+onion_aggregate_mcp = ["search/engines.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
