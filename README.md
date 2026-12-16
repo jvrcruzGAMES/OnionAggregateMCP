@@ -50,7 +50,7 @@ The Streamable HTTP MCP endpoint is served at:
 - `--lazy-tor`: Defer Tor startup until the first tool call instead of booting Tor in the background at startup.
 - `--stateless`: Run Streamable HTTP in stateless mode.
 
-### Example MCP Client Config
+### Example MCP Client Config (HTTP)
 
 ```json
 {
@@ -61,6 +61,34 @@ The Streamable HTTP MCP endpoint is served at:
   }
 }
 ```
+
+## Running via STDIO with `uvx`
+
+You can run the server over `stdio` directly with `uvx` (no manual virtualenv setup needed; Chromium will be reused from Playwright's browser cache if already installed, or run `uvx --with playwright playwright install chromium` once):
+
+```powershell
+uvx --from C:\Users\jvrcruz\Projects\OnionAggregateMCP onion-aggregate-mcp --stdio
+```
+
+### Example MCP Client Config (`uvx` STDIO)
+
+```json
+{
+  "mcpServers": {
+    "onion-aggregate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "C:\\Users\\jvrcruz\\Projects\\OnionAggregateMCP",
+        "onion-aggregate-mcp",
+        "--stdio"
+      ]
+    }
+  }
+}
+```
+
+You can also pass `--onion-only`, `--headed`, or `--lazy-tor` in `args`, or use `--transport stdio`.
 
 ## Available MCP Tools
 

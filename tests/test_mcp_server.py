@@ -7,6 +7,7 @@ import json
 
 from starlette.testclient import TestClient
 
+from onion_aggregate_mcp.__main__ import build_parser, main
 from onion_aggregate_mcp.server import create_mcp_server
 
 
@@ -86,3 +87,29 @@ def test_streamable_http_initialize_and_list_tools() -> None:
         assert len(result["content"]) == 13
         first_engine = json.loads(result["content"][0]["text"])
         assert first_engine["id"] == "ahmia"
+
+
+def test_cli_stdio_flag_dispatches_stdio_transport(monkeypatch) -> None:
+    called: dict[str, object] = {}
+
+    class FakeMCP:
+        def run(self, **kwargs):
+            called.update(kwargs)
+
+    monkeypatch.setattr(
+        "onion_aggregate_mcp.__main__.create_mcp_server",
+        lambda **kwargs: FakeMCP(),
+    )
+
+    rc = main(["--stdio", "--lazy-tor"])
+    assert rc == 0
+    assert called == {"transport": "stdio"}
+
+    called.clear()
+    rc2 = main(["--transport", "stdio"])
+    assert rc2 == 0
+    assert called == {"transport": "stdio"}
+
+    args = build_parser().parse_args([])
+    assert args.transport == "streamable-http"
+    assert args.stdio is False
